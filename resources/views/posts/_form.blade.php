@@ -1,18 +1,23 @@
-{{-- shared by create & edit --}}
-@csrf {{-- CSRF token for form protection --}}
-{{-- method spoofing will be added by the parent view when needed --}}
+@csrf
+<div class="grid gap-6">
+  <div>
+    <label class="mb-2 block text-sm font-medium">Title</label>
+    <input name="title" value="{{ old('title', $post->title ?? '') }}"
+           class="w-full rounded-xl border-gray-300 px-4 py-2 shadow-sm focus:border-brand-500 focus:ring-brand-500 dark:border-gray-700 dark:bg-gray-900" />
+    @error('title') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+  </div>
 
-<label for="title">Title</label>
-<input id="title" name="title" type="text" value="{{ old('title', $post->title ?? '') }}" required maxlength="255">
-@error('title') <div class="error">{{ $message }}</div> @enderror
+  <div>
+    <label class="mb-2 block text-sm font-medium">Body</label>
+    <textarea name="body" rows="6"
+              class="w-full rounded-xl border-gray-300 px-4 py-2 shadow-sm focus:border-brand-500 focus:ring-brand-500 dark:border-gray-700 dark:bg-gray-900">{{ old('body', $post->body ?? '') }}</textarea>
+    @error('body') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+  </div>
 
-<label for="body">Body</label>
-<textarea id="body" name="body" rows="8" required>{{ old('body', $post->body ?? '') }}</textarea>
-@error('body') <div class="error">{{ $message }}</div> @enderror
-
-<label for="published_at">Published At</label>
-<input id="published_at" name="published_at" type="datetime-local"
-       value="{{ old('published_at', optional($post->published_at ?? null)->format('Y-m-d\TH:i')) }}">
-@error('published_at') <div class="error">{{ $message }}</div> @enderror
-
-<button type="submit" style="margin-top:1rem;">Save</button>
+  <div class="flex items-center gap-3">
+    <button class="rounded-xl bg-gray-900 px-5 py-2.5 text-white shadow hover:bg-gray-800 dark:bg-white dark:text-gray-900">
+      Save
+    </button>
+    <a href="{{ route('posts.index') }}" class="rounded-xl border px-5 py-2.5 hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-800">Cancel</a>
+  </div>
+</div>

@@ -23,16 +23,20 @@ class PostController extends Controller
     // POST /posts
     public function store(Request $request)
     {
-        // validate incoming data (returns only valid fields)
-        $validated = $request->validate([
-            'title'        => ['required','string','max:255'],
-            'body'         => ['required','string'],
-            'published_at' => ['nullable','date'],
-        ]);
+        $data = $request->validate([
+            'title'        => ['required', 'string', 'max:255'],
+            'body'         => ['required', 'string'],
+            'published_at' => ['nullable', 'date'], // optional
+        ]); // Laravel converts empty strings to null by default. :contentReference[oaicite:0]{index=0}
 
-        Post::create($validated);                             // safe mass-assign
-        return redirect()->route('posts.index')
-                         ->with('status', 'Post created');
+        // If user left it blank, set current time:
+        if (blank($data['published_at'] ?? null)) {
+            $data['published_at'] = now(); // Carbon instance
+        }
+
+        Post::create($data);
+
+        return redirect()->route('posts.index')->with('status', 'Post created!');
     }
 
     // GET /posts/{post}
